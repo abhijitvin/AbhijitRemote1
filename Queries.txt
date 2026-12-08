@@ -1,0 +1,152 @@
+@RunWith(Cucumber.class)
+@CucumberOptions(  0,1,1,2,3,5,
+		featres, glue,pugin
+)
+String s ="Madam", reverse=""
+
+
+
+========================================================
+https://www.programiz.com/sql/online-compiler
+========================================================
+
+SELECT DISTINCT salary 
+FROM employees 
+ORDER BY salary DESC 
+LIMIT 1 OFFSET 2;
+------------------------------------------------------------------------------
+select max(sal) from Employee
+ehere sal <(select max(sal) from Employee)
+------------------------------------------------------------------------------
+SELECT department_id,
+       employee_id,
+       salary
+FROM
+(
+    SELECT department_id,
+           employee_id,
+           salary,
+           RANK() OVER
+           (
+               
+               ORDER BY salary DESC
+           ) AS rnk
+    FROM employees
+)
+WHERE rnk = 2;
+
+---------------------------------------------------------------------
+Write a query to find the second highest amount in the Orders table.
+
+select order_id, amount from (Select order_id, amount,
+dense_rank() over(order by amount desc) as densed_rank
+from orders )
+where densed_rank=3
+
+
+----------------------------------------------------------------------
+ Select order_id, amount,
+  rank() over(order by amount desc) as ranked,
+  dense_rank() over(order by amount desc) as densed_ranked,
+row_number() over (order by amount desc) as rowed_numbered
+
+from orders
+======================================================================
+
+with Table_temp as(
+  select order_id,item,amount,
+dense_rank() over(partition by item,amount order by order_id desc) as densed_rnk
+from orders
+) 
+select * from Table_temp
+where densed_rnk=2
+======================================================================
+
+Write a query to find all employees who earn more than their managers.
+
+
+select emp.emp_id, emp.sal
+from employee emp
+inner join employee man
+on emp.emp_id=man.emp_id
+where emp.sal>man.sal
+=====================================================================
+Write a query to find all customers who have never ordered anything
+
+select c.customer_id,o.order_id
+from Customers c
+left join Orders o
+on c.customer_id = o.customer_id
+where o.customer_id is null
+===================================================================
+
+with temp_table as
+(
+  select order_id,item,amount,
+dense_rank() over (partition by item order by order_id ) as ranked
+from orders
+)
+
+===================================================================
+
+--Write a query to delete all duplicate rows from a table while keeping only the row with the --lowest ID.
+
+with temp as
+(select  order_id,item,amount, row_number() over (partition by item,amount) as cnt from Orders)
+
+delete from orders where order_id in (select order_id from temp where cnt >1)
+
+
+===================================================================
+
+--Customers with highest amount of orders on item
+
+select Customer_id,first_name,item,amount as highest_paid_order from 
+(Select c.Customer_id, c.first_name, o.item, o.amount,
+dense_rank() over (partition by o.item order by o.amount desc) as drank
+from orders o inner join customers c
+on o.customer_id=c.customer_id)
+where drank=1
+
+=====================================================================
+
+create table t1 ( name varchar(50),number int primary key not null unique,)
+
+
+contains(@attr,'value')
+starts-with ()
+
+WebElement el = driver.findElement(By.xpath(//input[@id='User-name']))
+By.xpath(//input[contains(@id,'partial-val')])
+By.xpath(//input[contains(text(),'partial-text')])
+
+WebDriver driver =new ChromeDriver();
+System.setProperty("webdriver.chrome.driver","Ptha of chromedriver") // getProperty("user+dir")
+driver.get();
+
+driver.manage().windows().maximize();
+
+driver.manage().timeouts().implicitlyWait(Durations.ofSeconds())
+
+WebDriver wait= WebDriverWait(driver,durations.ofSeconds(10));
+
+wait.until(ExpectedConditons.itemToBeClickable(userText));
+
+List<WebElement> elements = driver.findElements(By.className("example-class"));
+
+---------------------------------
+
+100, 100, 101,102
+
+rank = 1,1,2,4
+dense = 1,1,3,4
+row_number() =1,2,3,4
+
+WebDriver driver=new ChromeDriver();
+git commit -m 
+git push -u origin 
+02/28/1988
+======================================================= IRCTC----------------------------------------
+
+Abhijitvinchu
+Anamikavin@12
